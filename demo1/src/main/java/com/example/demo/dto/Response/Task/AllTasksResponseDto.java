@@ -1,6 +1,6 @@
-package com.example.demo.dto;
+package com.example.demo.dto.Response.Task;
 
-import com.example.demo.entity.TaskStatus;
+import com.example.demo.entity.Task.TaskStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;

@@ -13,12 +13,11 @@ import java.time.LocalDateTime;
 @Setter
 @AllArgsConstructor
 public class TaskResponseDto {
-
-Integer id;
-String title;
-String description;
-TaskStatus taskStatus;
-TaskPriority taskPriority;
-String taskWeight;
-LocalDateTime createAt;
+    Integer id;
+    String title;
+    String description;
+    TaskStatus taskStatus;
+    TaskPriority taskPriority;
+    Short taskWeight;
+    LocalDateTime createAt;
 }
