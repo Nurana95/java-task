@@ -1,5 +1,6 @@
-package com.example.demo.exception.TaskEx;
+package com.example.demo.exception.task;
 
+import com.example.demo.exception.user.*;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -14,9 +15,15 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 @RestControllerAdvice
+//Это глобальный обработчик для всех REST-контроллеров в приложении.
+// Обычно его используют для централизованной обработки исключений,
+// чтобы не писать try/catch в каждом контроллере.
+//@ControllerAdvice: класс применяется ко всем контроллерам
+//@ResponseBody: результат методов сразу сериализуется в JSON
 @Slf4j
+//Эта аннотация автоматически создаёт логгер в классе.
+// Без неё пришлось бы писать вручную:
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(TaskNotFoundException.class)
@@ -24,6 +31,10 @@ public class GlobalExceptionHandler {
     public Map<String, Object> handleTaskNotFoundException(
             TaskNotFoundException ex,
             HttpServletRequest request
+
+            // HttpServletRequest request это объект входящего HTTP-запроса.
+            // В нём лежит всё, что прислал клиент: URL, заголовки,
+            // параметры, IP-адрес, метод (GET/POST) и т.д.
     ) {
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("path", request.getRequestURI());
@@ -39,6 +50,7 @@ public class GlobalExceptionHandler {
     public Map<String, Object> handleTaskAlreadyExistsException(
             TaskAlreadyExistsException ex,
             HttpServletRequest request
+
     ) {
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("path", request.getRequestURI());
@@ -64,20 +76,7 @@ public class GlobalExceptionHandler {
         return response;
     }
 
-    @ExceptionHandler(InvalidTaskModificationException.class)
-    @ResponseStatus(HttpStatus.UNPROCESSABLE_CONTENT)
-    public Map<String, Object> handleInvalidTaskModificationException(
-            InvalidTaskModificationException ex,
-            HttpServletRequest request
-    ) {
-        Map<String, Object> response = new LinkedHashMap<>();
-        response.put("path", request.getRequestURI());
-        response.put("message", ex.getMessage());
-        response.put("status", 422);
-        response.put("timestamp", LocalDateTime.now());
 
-        return response;
-    }
     @ExceptionHandler(DataIntegrityViolationException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, Object> handleDataIntegrityViolationException(
@@ -93,6 +92,7 @@ public class GlobalExceptionHandler {
 
         return response;
     }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, Object> handleHttpMessageNotReadableException(
@@ -108,6 +108,7 @@ public class GlobalExceptionHandler {
 
         return response;
     }
+
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public Map<String, Object> handleMethodArgumentTypeMismatchException(
@@ -123,7 +124,6 @@ public class GlobalExceptionHandler {
 
         return response;
     }
-
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
@@ -147,6 +147,7 @@ public class GlobalExceptionHandler {
 
         return response;
     }
+
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public Map<String, Object> handleUnexpected(
@@ -163,5 +164,90 @@ public class GlobalExceptionHandler {
         return response;
     }
 
+    @ExceptionHandler(UserNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public Map<String, Object> handleUserNotFound(
+            UserNotFoundException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 404);
+        response.put("timestamp", LocalDateTime.now());
 
+        return response;
+    }
+
+    @ExceptionHandler(UserAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleUserAlreadyExists(
+            UserAlreadyExistsException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 409);
+        response.put("timestamp", LocalDateTime.now());
+
+        return response;
+    }
+
+    @ExceptionHandler(UserAlreadyDeletedException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleUserAlreadyDeleted(
+            UserAlreadyDeletedException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 409);
+        response.put("timestamp", LocalDateTime.now());
+
+        return response;
+    }
+
+    @ExceptionHandler(UserAlreadyActivatedException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, Object> handleUserAlreadyActive(
+            UserAlreadyActivatedException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 409);
+        response.put("timestamp", LocalDateTime.now());
+
+        return response;
+    }
+
+    @ExceptionHandler(InvalidChangePasswordException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, Object> handleInvalidChangePassword(
+            InvalidChangePasswordException ex,
+            HttpServletRequest request
+    ) {
+        Map<String, Object> response = new LinkedHashMap<>();
+        response.put("path", request.getRequestURI());
+        response.put("message", ex.getMessage());
+        response.put("status", 400);
+        response.put("timestamp", LocalDateTime.now());
+
+        return response;
+    }
+
+    @ExceptionHandler(InvalidAssignmentException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, String> handleAssignment(InvalidAssignmentException e) {
+        return Map.of("message", e.getMessage());
+    }
+
+    @ExceptionHandler(InvalidTaskModificationException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, String> handleModification(InvalidTaskModificationException e) {
+        return Map.of("message", e.getMessage());
+    }
 }

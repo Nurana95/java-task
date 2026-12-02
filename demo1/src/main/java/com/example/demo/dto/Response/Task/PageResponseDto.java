@@ -1,7 +1,6 @@
-package com.example.demo.dto.request.Task;
+package com.example.demo.dto.Response.Task;
 
 import lombok.AllArgsConstructor;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 

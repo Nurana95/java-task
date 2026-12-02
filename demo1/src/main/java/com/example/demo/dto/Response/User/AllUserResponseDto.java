@@ -1,9 +1,8 @@
-package com.example.demo.dto;
+package com.example.demo.dto.Response.User;
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-@Data
 @Getter
 @Setter
 @AllArgsConstructor

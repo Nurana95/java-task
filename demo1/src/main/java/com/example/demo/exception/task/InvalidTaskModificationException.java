@@ -1,4 +1,4 @@
-package com.example.demo.exception.TaskEx;
+package com.example.demo.exception.task;
 
 public class InvalidTaskModificationException extends  RuntimeException{
 public InvalidTaskModificationException(String message){

@@ -1,10 +1,9 @@
-package com.example.demo.dto;
+package com.example.demo.dto.Response.User;
 
 
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
-@Data
 @Getter
 @Setter
 @AllArgsConstructor
@@ -14,6 +13,5 @@ public class UserResponseDto {
     String username;
     String email;
     String firstName;
-    String LastName;
-    boolean active;
+    String lastName;
 }

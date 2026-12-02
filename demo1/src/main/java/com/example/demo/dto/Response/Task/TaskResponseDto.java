@@ -1,16 +1,15 @@
-package com.example.demo.dto;
-import com.example.demo.entity.TaskPriority;
-import com.example.demo.entity.TaskStatus;
-import jakarta.persistence.Column;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
+package com.example.demo.dto.Response.Task;
+import com.example.demo.dto.Response.User.UserResponseDto;
+import com.example.demo.entity.Task.TaskPriority;
+import com.example.demo.entity.Task.TaskStatus;
+import lombok.*;
+import lombok.experimental.FieldDefaults;
 
 import java.time.LocalDateTime;
-@Data
+
 @Getter
 @Setter
+@FieldDefaults(level = AccessLevel.PRIVATE)
 @AllArgsConstructor
 public class TaskResponseDto {
     Integer id;
@@ -19,5 +18,7 @@ public class TaskResponseDto {
     TaskStatus taskStatus;
     TaskPriority taskPriority;
     Short taskWeight;
-    LocalDateTime createAt;
+    LocalDateTime createdAt;
+    UserResponseDto createdBy;
+    UserResponseDto assignee;
 }

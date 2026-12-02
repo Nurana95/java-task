@@ -7,29 +7,35 @@ import com.example.demo.entity.User.UserEntity;
 import org.springframework.stereotype.Component;
 
 @Component
-public class UserConverter {
+public class UserMapper {
 
-    public AllUserResponseDto toAllUserResponseDtoFromEntity(UserEntity user) {
-        return new AllUserResponseDto(user.getId(), user.getUsername(), user.getEmail());
+
+    public UserEntity toEntityFromAddUserRequestDto(AddUserRequestDto requestDto) {
+        UserEntity entity = new UserEntity();
+        entity.setUsername(requestDto.getUsername().trim().toLowerCase());
+        entity.setPassword(requestDto.getPassword());
+        entity.setEmail(requestDto.getEmail().trim().toLowerCase());
+        entity.setFirstName(null);
+        entity.setLastName(null);
+
+        return entity;
     }
 
-    public UserResponseDto toUserResponseDtoFromEntity(UserEntity user) {
+    public UserResponseDto toUserResponseDtoFromEntity(UserEntity entity) {
         return new UserResponseDto(
-                user.getId(),
-                user.getUsername(),
-                user.getEmail(),
-                user.getFirstName(),
-                user.getLastName(),
-                user.isEnabled()
+                entity.getId(),
+                entity.getUsername(),
+                entity.getEmail(),
+                entity.getFirstName(),
+                entity.getLastName()
         );
     }
 
-    public UserEntity toEntityFromCreateRequestDto(AddUserRequestDto requestDto) {
-        UserEntity entity = new UserEntity();
-        entity.setUsername(requestDto.getUsername().trim());
-        entity.setEmail(requestDto.getEmail().trim());
-        entity.setPassword(requestDto.getPassword()); // шифруется в сервисе
-        entity.setEnabled(true); // иначе новый пользователь будет неактивным
-        return entity;
+    public AllUserResponseDto toAllUserResponseDtoFromEntity(UserEntity entity) {
+        return new AllUserResponseDto(
+                entity.getId(),
+                entity.getUsername(),
+                entity.getEmail()
+        );
     }
 }

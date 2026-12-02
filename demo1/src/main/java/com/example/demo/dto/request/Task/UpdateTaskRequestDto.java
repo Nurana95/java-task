@@ -8,14 +8,14 @@ import lombok.experimental.FieldDefaults;
 
 
 @Data
+@AllArgsConstructor
 @Getter
 @Setter
-@AllArgsConstructor
 @FieldDefaults(level = AccessLevel.PRIVATE)
-public class UpdateTakRequestDto {
-    @NotNull(message = "Title can not be null")
+public class UpdateTaskRequestDto {
+    @NotBlank(message = "Title can not be blank")
     String title;
-    @NotEmpty(message = "Description can not be empty")
+    @NotBlank(message = "Description can not be blank")
     String description;
     @NotNull(message = "Status can not be null")
     TaskStatus taskStatus;
@@ -24,5 +24,4 @@ public class UpdateTakRequestDto {
     @Min(value = 1, message = "Weight must be least 1")
     @Max(value = 10, message = "Weight must be most 10")
     Short taskWeight;
-
 }
